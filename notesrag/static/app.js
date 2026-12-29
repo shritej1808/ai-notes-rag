@@ -10,26 +10,26 @@ async function api(path, opts) {
 }
 
 async function load() {
-  const [h, docs] = await Promise.all([api("/api/health"), api("/api/documents")]);
+  const [h, docs] = await Promise.all([api("api/health"), api("api/documents")]);
   $("mode").textContent = `${h.embedder} · ${h.llm ? "LLM answers" : "extractive answers"}`;
   $("docs").textContent = docs.length;
   $("chunks").textContent = docs.reduce((a, d) => a + d.chunks, 0);
   $("list").innerHTML = docs.map((d) => `<tr><td>${esc(d.title)}</td><td class="r">${d.chunks}</td><td><code>${esc(d.embedder)}</code></td>
     <td><button class="pill" onclick="del(${d.id})">Delete</button></td></tr>`).join("") || '<tr><td colspan="4" class="empty">No notes yet. Drop some files above.</td></tr>';
 }
-window.del = (id) => api(`/api/documents/${id}`, { method: "DELETE" }).then(load);
+window.del = (id) => api(`api/documents/${id}`, { method: "DELETE" }).then(load);
 
 async function upload(files) {
   const fd = new FormData();
   [...files].forEach((f) => fd.append("files", f));
-  try { await api("/api/documents", { method: "POST", body: fd }); $("err").textContent = ""; } catch (e) { $("err").textContent = e.message; }
+  try { await api("api/documents", { method: "POST", body: fd }); $("err").textContent = ""; } catch (e) { $("err").textContent = e.message; }
   load();
 }
 
 $("ask").onsubmit = async (e) => {
   e.preventDefault();
   try {
-    const r = await api("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: $("q").value, mode: $("how").value }) });
+    const r = await api("api/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: $("q").value, mode: $("how").value }) });
     $("result").style.display = "";
     $("amode").textContent = r.mode;
     $("answer").innerHTML = esc(r.answer).replace(/\[(\d+)\]/g, '<span class="cite" onclick="document.getElementById(\'src$1\').scrollIntoView({behavior:\'smooth\'})">$1</span>');

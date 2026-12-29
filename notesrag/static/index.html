@@ -3,10 +3,12 @@
 <head>
   <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>AI Notes Search</title>
-  <link rel="stylesheet" href="/static/bento.css" />
-  <style>#drop{border:3px dashed #111;border-radius:20px;padding:20px;text-align:center;cursor:pointer}#drop.hover{background:#b6f23c}
-  .answer{font-size:18px;line-height:1.55}.cite{display:inline-block;background:#3b5bfd;color:#fff;border-radius:6px;padding:0 6px;font-size:12px;font-weight:700;cursor:pointer}
-  .src{border-left:4px solid #3b5bfd;padding:6px 10px;margin:8px 0;background:#f6f6f6;border-radius:6px}</style>
+  <link rel="stylesheet" href="static/bento.css" />
+  <style>#drop{border:2px dashed #c9c9d2;border-radius:20px;padding:20px;text-align:center;cursor:pointer}#drop.hover{background:#b6f23c}
+  .answer{font-size:18px;line-height:1.55}.cite{display:inline-block;background:var(--accent);color:#fff;border-radius:6px;padding:0 6px;font-size:12px;font-weight:700;cursor:pointer}
+  .src{border-left:4px solid var(--accent);padding:6px 10px;margin:8px 0;background:#f6f6f6;border-radius:6px}</style>
+  <meta name="theme-color" content="#db2777" />
+  <style>:root{--accent:#db2777}</style>
 </head>
 <body>
 <main class="page">
@@ -22,7 +24,8 @@
     <div class="tile white wide"><span class="label">Add notes</span><div id="drop">Drop .md / .txt / .pdf files or click<input type="file" id="file" multiple hidden accept=".md,.markdown,.txt,.pdf" /></div></div>
   </section>
   <section class="card"><h2>Your notes</h2><table><thead><tr><th>Title</th><th class="r">Chunks</th><th>Embedder</th><th></th></tr></thead><tbody id="list"></tbody></table></section>
+  <footer class="foot"><span>AI Notes Search · built by <a href="https://github.com/shritej1808">Shritej KV</a></span><a href="https://github.com/shritej1808/ai-notes-rag" target="_blank" rel="noopener">Source on GitHub →</a></footer>
 </main>
-<script src="/static/app.js"></script>
+<script src="static/app.js"></script>
 </body>
 </html>
