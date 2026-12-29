@@ -1,0 +1,12 @@
+[
+  {"q": "How do I debug a pod stuck in CrashLoopBackOff?", "doc": "kubernetes"},
+  {"q": "What is the difference between a liveness and a readiness probe?", "doc": "kubernetes"},
+  {"q": "Which tax applies when goods move between two states?", "doc": "gst-basics"},
+  {"q": "How many characters are in a GSTIN and what is the last one?", "doc": "gst-basics"},
+  {"q": "Why should my test config not be called application.yml?", "doc": "spring-boot"},
+  {"q": "When does a circuit breaker open?", "doc": "spring-boot"},
+  {"q": "Why return 302 instead of 301 from a link shortener?", "doc": "interview-prep"},
+  {"q": "What does STAR stand for in behavioural interviews?", "doc": "interview-prep"},
+  {"q": "container killed because it ran out of memory", "doc": "kubernetes"},
+  {"q": "claiming credit for tax paid on purchases", "doc": "gst-basics"}
+]

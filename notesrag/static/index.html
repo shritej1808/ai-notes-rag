@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Notes Search</title>
+  <link rel="stylesheet" href="/static/bento.css" />
+  <style>#drop{border:3px dashed #111;border-radius:20px;padding:20px;text-align:center;cursor:pointer}#drop.hover{background:#b6f23c}
+  .answer{font-size:18px;line-height:1.55}.cite{display:inline-block;background:#3b5bfd;color:#fff;border-radius:6px;padding:0 6px;font-size:12px;font-weight:700;cursor:pointer}
+  .src{border-left:4px solid #3b5bfd;padding:6px 10px;margin:8px 0;background:#f6f6f6;border-radius:6px}</style>
+</head>
+<body>
+<main class="page">
+  <header class="top"><div class="brand"><span class="logo"><i></i><i></i><i></i><i></i></span> AI Notes Search</div><span class="chip" id="mode">…</span></header>
+  <h1>Ask your notes. <span class="accent">Get cited answers.</span></h1>
+  <p class="sub">Hybrid search (BM25 + embeddings, fused with RRF) over your Markdown, text and PDF notes. Every answer links back to its source.</p>
+  <form id="ask" class="row"><input id="q" style="flex:1;font-size:20px;padding:14px" placeholder="What did I write about…?" required minlength="2" /><select id="how"><option>hybrid</option><option>vector</option><option>bm25</option></select><button class="pill dark">Ask →</button></form>
+  <p id="err" class="err"></p>
+  <section class="card" id="result" style="display:none"><span class="chip" id="amode"></span><p class="answer" id="answer"></p><div id="sources"></div></section>
+  <section class="bento">
+    <div class="tile blue"><span class="label">Documents</span><strong id="docs">0</strong></div>
+    <div class="tile lime"><span class="label">Chunks</span><strong id="chunks">0</strong></div>
+    <div class="tile white wide"><span class="label">Add notes</span><div id="drop">Drop .md / .txt / .pdf files or click<input type="file" id="file" multiple hidden accept=".md,.markdown,.txt,.pdf" /></div></div>
+  </section>
+  <section class="card"><h2>Your notes</h2><table><thead><tr><th>Title</th><th class="r">Chunks</th><th>Embedder</th><th></th></tr></thead><tbody id="list"></tbody></table></section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
